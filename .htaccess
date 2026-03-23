@@ -1,0 +1,35 @@
+# 1881 Music - Apache Konfigürasyon
+
+Options -Indexes
+Options FollowSymLinks
+
+# Karakter seti
+AddDefaultCharset UTF-8
+
+# ---- HTTPS + www yönlendirme ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTP → HTTPS zorunlu yönlendirme
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # www → www olmadan (tercih: www olmadan)
+  RewriteCond %{HTTP_HOST} ^www\.1881music\.com [NC]
+  RewriteRule ^(.*)$ https://1881music.com/$1 [L,R=301]
+</IfModule>
+
+# Gzip sıkıştırma
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>
+
+# Browser cache
+<IfModule mod_expires.c>
+  ExpiresActive on
+  ExpiresByType image/jpeg   "access plus 1 year"
+  ExpiresByType image/png    "access plus 1 year"
+  ExpiresByType image/webp   "access plus 1 year"
+  ExpiresByType text/css     "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
